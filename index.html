@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Vivo | Tu feria y mercado local</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Barra Superior: Estado del sistema, Accesibilidad y Carrito sin fricción -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo-icon">🌿</span>
+            <div>
+                <h1>Mercado Vivo</h1>
+                <span class="live-badge" id="system-status">● Feria San Miguel: Abierta hasta las 8:00 PM</span>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <!-- Principio: Simplicidad / Accesibilidad para Adultos Mayores -->
+            <button id="btn-easy-mode" class="btn-outline" aria-pressed="false" title="Aumenta el tamaño de letra y simplifica la pantalla">
+                👓 Modo Lectura Fácil
+            </button>
+            
+            <!-- Principio: Estado del sistema y Prevención de errores -->
+            <button id="btn-open-cart" class="btn-accent">
+                🛒 Mi Lista (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Selector de Situación del Usuario (Segmentos Objetivo) -->
+    <section class="user-situation-bar" aria-label="Selecciona tu perfil o necesidad">
+        <p class="situation-label">¿Cómo compras hoy? (Adapta la vista):</p>
+        <div class="situation-chips">
+            <button class="chip active" data-profile="all">Todos</button>
+            <button class="chip" data-profile="worker">⚡ Salgo del trabajo (Rápido)</button>
+            <button class="chip" data-profile="planner">📋 Planificación familiar</button>
+            <button class="chip" data-profile="senior">👵 Compra sencilla (Sin registro)</button>
+        </div>
+    </section>
+
+    <!-- Información Logística y Normas (Revelación Progresiva) -->
+    <section class="logistics-banner">
+        <div class="logistics-summary">
+            <span>📍 <strong>A 600m de ti</strong> (8 min a pie)</span>
+            <span>💳 Efectivo, Yape, Plin, Tarjetas</span>
+            <span>🅿️ Estacionamiento disponible</span>
+            <button id="btn-toggle-rules" class="btn-link">Ver normas del recinto ▼</button>
+        </div>
+        <!-- Principio: Revelación (Oculta detalles secundarios hasta que se solicitan) -->
+        <div id="rules-panel" class="rules-panel hidden">
+            <ul>
+                <li>🐕 <strong>Mascotas:</strong> Ingreso permitido únicamente con correa en zonas abiertas (Pabellón A).</li>
+                <li>♻️ <strong>Envases retornables:</strong> Bienvenidos. Obtén 5% de descuento en puestos adheridos.</li>
+                <li>🕒 <strong>Hora punta:</strong> De 6:00 PM a 7:30 PM.</li>
+            </ul>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Columna Principal: Catálogo con Clasificación Múltiple -->
+        <section class="catalog-section">
+            <div class="catalog-header">
+                <h2>Productos Frescos de Hoy</h2>
+                <!-- Principio: Clasificación Múltiple y Priorización de Contenido -->
+                <div class="filters-bar">
+                    <input type="text" id="search-input" placeholder="Buscar papa, palta, pollo, oferta..." aria-label="Buscar producto">
+                    <select id="category-filter" aria-label="Filtrar por categoría">
+                        <option value="all">Todas las categorías</option>
+                        <option value="verduras">🥦 Verduras y Frutas</option>
+                        <option value="carnes">🍗 Carnes y Aves</option>
+                        <option value="abarrotes">🌾 Abarrotes y Lácteos</option>
+                    </select>
+                    <label class="checkbox-filter">
+                        <input type="checkbox" id="filter-open-now" checked> Solo puestos abiertos ahora
+                    </label>
+                    <label class="checkbox-filter">
+                        <input type="checkbox" id="filter-season"> 🌱 De temporada
+                    </label>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="products-grid" class="products-grid">
+                <!-- Renderizado dinámicamente desde app.js -->
+            </div>
+        </section>
+
+        <!-- Columna Lateral: Human-AI Interaction (Asistente Inteligente) -->
+        <aside class="ai-assistant-panel" aria-label="Asistente Inteligente Mercado Vivo">
+            <div class="ai-header">
+                <h3>🤖 Asistente Mercado Vivo</h3>
+                <span class="ai-subtitle">Tu guía inteligente de compras</span>
+            </div>
+
+            <!-- Acciones Rápidas de IA (Descubribilidad) -->
+            <div class="ai-quick-prompts">
+                <button class="ai-prompt-btn" data-action="nearby">📍 Puestos abiertos cercanos</button>
+                <button class="ai-prompt-btn" data-action="recipe">🍲 Receta según presupuesto (S/ 25)</button>
+                <button class="ai-prompt-btn" data-action="order">🛒 Armar pedido rápido para cena</button>
+            </div>
+
+            <!-- Historial de conversación IA -->
+            <div id="ai-chat-box" class="ai-chat-box">
+                <div class="ai-msg bot">
+                    ¡Hola! Soy tu asistente local. Puedo recomendarte <strong>puestos cercanos abiertos</strong>, sugerirte <strong>recetas según tu presupuesto</strong> o <strong>agregar productos a tu lista</strong> por ti. ¿Qué necesitas?
+                </div>
+            </div>
+
+            <!-- Input de IA -->
+            <form id="ai-form" class="ai-input-area">
+                <input type="text" id="ai-input" placeholder="Ej: Receta con S/ 20 o agrega 1kg de papa..." required>
+                <button type="submit" class="btn-accent">Enviar</button>
+            </form>
+        </aside>
+    </main>
+
+    <!-- Modal / Drawer del Carrito (Prevención de errores y Compartibilidad Dinámica) -->
+    <div id="cart-modal" class="modal hidden" role="dialog" aria-labelledby="cart-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="cart-title">🛒 Tu Lista de Compras</h2>
+                <button id="btn-close-cart" class="btn-close" aria-label="Cerrar lista">✕</button>
+            </div>
+            
+            <p class="no-login-note">✅ <strong>Sin registro obligatorio:</strong> Puedes reservar o llevar tu lista directo al puesto.</p>
+
+            <div id="cart-items" class="cart-items">
+                <!-- Items del carrito -->
+            </div>
+
+            <div class="cart-summary">
+                <div class="total-row">
+                    <span>Presupuesto Estimado:</span>
+                    <strong id="cart-total">S/ 0.00</strong>
+                </div>
+
+                <!-- Solución a listas caducadas en WhatsApp -->
+                <div class="cart-actions">
+                    <button id="btn-share-whatsapp" class="btn-secondary">
+                        📲 Compartir enlace actualizado (WhatsApp)
+                    </button>
+                    <button id="btn-confirm-order" class="btn-accent">
+                        Confirmar Reserva en Puestos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast (Estado del sistema / Feedback inmediato) -->
+    <div id="toast-notification" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
